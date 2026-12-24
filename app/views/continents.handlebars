@@ -1,0 +1,18 @@
+<h1>Supercomputers per continent</h1>
+<p class="lead">Select a list to see how many of its 500 supercomputers each continent has.</p>
+
+<form class="filters" action="/continents" method="get"
+      hx-get="/continents/results" hx-target="#results" hx-trigger="change" hx-indicator="#loading">
+  <label>List
+    <select name="list">
+      {{#each lists}}
+        <option value="{{list_id}}" {{#if (eq list_id ../listId)}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </label>
+  <span id="loading" class="htmx-indicator">Loading…</span>
+</form>
+
+<div id="results">
+  {{> continents-results}}
+</div>

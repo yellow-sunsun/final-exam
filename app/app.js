@@ -39,6 +39,8 @@ app.get('/', async (req, res, next) => {
 
 app.use('/rpeak', require('./routes/rpeak'));
 
+app.use('/continents', require('./routes/continents'));
+
 // 404 for anything else
 app.use((req, res) => {
   res.status(404).render('error', { title: 'Not found', message: `No page at ${req.path}` });

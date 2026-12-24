@@ -1,0 +1,18 @@
+<table>
+  <thead>
+    <tr>
+      <th>Continent</th>
+      <th class="num">Supercomputers</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each rows}}
+      <tr>
+        <td>{{continent}}</td>
+        <td class="num">{{systems}}</td>
+        <td style="width:50%"><div class="bar"><i style="width:{{percent systems ../max}}%"></i></div></td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

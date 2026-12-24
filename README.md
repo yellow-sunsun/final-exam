@@ -36,6 +36,9 @@ Then open <http://localhost:3000>.
 | `app/views/rpeak.handlebars` | Feature 1 page: list and order filters, and the result table |
 | `app/views/partials/rpeak-results.handlebars` | Feature 1 result table; HTMX swaps only this part when a filter changes |
 | `app/public/style.css` | The style sheet |
+| `app/routes/continents.js` | Feature 2: number of supercomputers per continent in a selected list |
+| `app/views/continents.handlebars` | Feature 2 page: list filter and the result table |
+| `app/views/partials/continents-results.handlebars` | Feature 2 result table: continents ordered by number of supercomputers |
 
 ## Database design (E-R model)
 
