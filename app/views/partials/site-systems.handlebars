@@ -1,0 +1,36 @@
+{{#if notFound}}
+  <p class="error">This site does not exist.</p>
+{{else}}
+  <h2>{{site.name}} <span class="muted">({{site.country}})</span></h2>
+  <p class="count">{{systems.length}} supercomputer(s); the details are from each machine's most recent list.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>System ID</th>
+        <th>Computer</th>
+        <th>Manufacturer</th>
+        <th>Segment</th>
+        <th class="num">Cores</th>
+        <th class="num">Rmax (TFlop/s)</th>
+        <th class="num">Best rank</th>
+        <th class="num">Lists</th>
+        <th>Listed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each systems}}
+        <tr>
+          <td>{{system_id}}</td>
+          <td>{{computer}}</td>
+          <td>{{manufacturer}}</td>
+          <td>{{segment}}</td>
+          <td class="num">{{num total_cores}}</td>
+          <td class="num">{{tflops rmax}}</td>
+          <td class="num">{{best_rank}}</td>
+          <td class="num">{{appearances}}</td>
+          <td class="muted nowrap">{{ym first_ym}} – {{ym last_ym}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{/if}}

@@ -1,0 +1,15 @@
+{{#if sites.length}}
+  <ul class="pick">
+    {{#each sites}}
+      <li>
+        <!-- Works as a normal link; with HTMX it only loads the table and updates the address bar -->
+        <a href="/sites?site={{site_id}}"
+           hx-get="/sites/{{site_id}}/systems" hx-target="#results" hx-push-url="/sites?site={{site_id}}">
+          {{name}} <span class="muted">· {{country}} · {{systems}} supercomputer(s)</span>
+        </a>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p class="muted">No site matches your search.</p>
+{{/if}}

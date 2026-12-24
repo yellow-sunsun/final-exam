@@ -38,8 +38,8 @@ app.get('/', async (req, res, next) => {
 // Feature routes (each feature lives in its own file in routes/)
 
 app.use('/rpeak', require('./routes/rpeak'));
-
 app.use('/continents', require('./routes/continents'));
+app.use('/sites', require('./routes/sites'));
 
 // 404 for anything else
 app.use((req, res) => {

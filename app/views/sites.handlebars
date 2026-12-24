@@ -1,0 +1,21 @@
+<h1>Supercomputers at a site</h1>
+<p class="lead">Search for a site (computing center), then pick it to see every supercomputer it has had in the lists.</p>
+
+<form class="filters" action="/sites" method="get">
+  <label>Site name
+    <!-- Active search: wait 300 ms after typing, then fetch matching sites -->
+    <input type="search" name="q" value="{{q}}" placeholder="e.g. Oak Ridge, RIKEN, Microsoft"
+           hx-get="/sites/search" hx-trigger="input changed delay:300ms, search"
+           hx-target="#site-list" hx-indicator="#loading" autocomplete="off">
+  </label>
+  <span id="loading" class="htmx-indicator">Searching…</span>
+</form>
+
+<div id="site-list">
+  {{> site-list}}
+</div>
+
+<div id="results">
+  {{#if site}}{{> site-systems}}{{/if}}
+  {{#if notFound}}{{> site-systems}}{{/if}}
+</div>

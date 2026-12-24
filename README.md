@@ -39,6 +39,10 @@ Then open <http://localhost:3000>.
 | `app/routes/continents.js` | Feature 2: number of supercomputers per continent in a selected list |
 | `app/views/continents.handlebars` | Feature 2 page: list filter and the result table |
 | `app/views/partials/continents-results.handlebars` | Feature 2 result table: continents ordered by number of supercomputers |
+| `app/routes/sites.js` | Feature 3: search sites and show all supercomputers of the selected site |
+| `app/views/sites.handlebars` | Feature 3 page: site search box, matching sites and the selected site's supercomputers |
+| `app/views/partials/site-list.handlebars` | Feature 3 search results: matching sites, each link loads that site's supercomputers |
+| `app/views/partials/site-systems.handlebars` | Feature 3 result table: every supercomputer of one site, from its most recent list |
 
 ## Database design (E-R model)
 
