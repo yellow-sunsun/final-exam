@@ -40,6 +40,7 @@ app.get('/', async (req, res, next) => {
 app.use('/rpeak', require('./routes/rpeak'));
 app.use('/continents', require('./routes/continents'));
 app.use('/sites', require('./routes/sites'));
+app.use('/countries', require('./routes/countries'));
 
 // 404 for anything else
 app.use((req, res) => {

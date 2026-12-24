@@ -43,6 +43,9 @@ Then open <http://localhost:3000>.
 | `app/views/sites.handlebars` | Feature 3 page: site search box, matching sites and the selected site's supercomputers |
 | `app/views/partials/site-list.handlebars` | Feature 3 search results: matching sites, each link loads that site's supercomputers |
 | `app/views/partials/site-systems.handlebars` | Feature 3 result table: every supercomputer of one site, from its most recent list |
+| `app/routes/countries.js` | Feature 4: sites of a country ordered by number of supercomputers in a list |
+| `app/views/countries.handlebars` | Feature 4 page: country and list filters, and the result table |
+| `app/views/partials/countries-results.handlebars` | Feature 4 result table: sites with their number of supercomputers, linking to feature 3 |
 
 ## Database design (E-R model)
 

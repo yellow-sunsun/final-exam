@@ -1,0 +1,23 @@
+{{#if rows.length}}
+  <p class="count">{{rows.length}} site(s), {{total}} supercomputer(s) in this list. Some different sites share a name; the number after each name is its site ID.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Site</th>
+        <th class="num">Supercomputers</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each rows}}
+        <tr>
+          <td><a href="/sites?site={{site_id}}">{{site}}</a> <span class="muted">#{{site_id}}</span></td>
+          <td class="num">{{systems}}</td>
+          <td style="width:40%"><div class="bar"><i style="width:{{percent systems ../max}}%"></i></div></td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p class="muted">This country has no supercomputer in this list.</p>
+{{/if}}

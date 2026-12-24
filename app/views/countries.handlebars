@@ -1,0 +1,25 @@
+<h1>Sites in a country</h1>
+<p class="lead">Select a country and a list to see its sites, ordered by how many supercomputers each site has in that list.</p>
+
+<form class="filters" action="/countries" method="get"
+      hx-get="/countries/results" hx-target="#results" hx-trigger="change" hx-indicator="#loading">
+  <label>Country
+    <select name="country">
+      {{#each countries}}
+        <option value="{{country_id}}" {{#if (eq country_id ../countryId)}}selected{{/if}}>{{name}}</option>
+      {{/each}}
+    </select>
+  </label>
+  <label>List
+    <select name="list">
+      {{#each lists}}
+        <option value="{{list_id}}" {{#if (eq list_id ../listId)}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </label>
+  <span id="loading" class="htmx-indicator">Loading…</span>
+</form>
+
+<div id="results">
+  {{> countries-results}}
+</div>
