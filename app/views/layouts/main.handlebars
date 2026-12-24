@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · TOP500 Explorer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/htmx/htmx.min.js"></script>
+</head>
+<!-- hx-boost: links and forms load the next page with AJAX and swap the body, without a full reload -->
+<body hx-boost="true">
+  <header class="topbar">
+    <a class="brand" href="/">TOP500 Explorer</a>
+    <nav>
+      <a href="/">Home</a>
+    </nav>
+  </header>
+  <main>
+    {{{body}}}
+  </main>
+  <footer>Data: TOP500 lists, June 2018 – November 2026 · SE 2026 final exam</footer>
+</body>
+</html>

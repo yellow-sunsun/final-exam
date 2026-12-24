@@ -1,0 +1,16 @@
+{
+  "name": "top500-explorer",
+  "version": "1.0.0",
+  "description": "SE 2026 final exam: TOP500 supercomputers three-tier web application",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-handlebars": "^8.0.1",
+    "htmx.org": "^2.0.4",
+    "mysql2": "^3.14.0"
+  }
+}

@@ -23,6 +23,12 @@ Then open <http://localhost:3000>.
 | `data/data.tsv` | The given TOP500 data (un-normalized), tab-separated, 9000 rows |
 | `db/init.sql` | Creates the database tables and loads the data (ETL); MySQL runs it automatically on first start |
 | `compose.yaml` | Starts MySQL with `docker compose up`; on the first start MySQL runs `db/init.sql` (tables + ETL) |
+| `app/package.json` | The web app's npm packages: Express, Handlebars, HTMX, mysql2 |
+| `app/app.js` | The Express application: view engine, static files, routes, error pages |
+| `app/db.js` | MySQL connection pool and the `query()` helper (prepared statements) |
+| `app/helpers.js` | Handlebars helpers that format numbers, TFlop/s and dates |
+| `app/views/` | Handlebars templates: the shared layout and the pages |
+| `app/public/style.css` | The style sheet |
 
 ## Database design (E-R model)
 
