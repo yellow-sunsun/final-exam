@@ -1,0 +1,4 @@
+# Keep LF line endings everywhere so the files behave the same inside Linux containers
+* text=auto eol=lf
+# The data file is loaded byte-for-byte by MySQL, so Git must never change it
+data/*.tsv -text
