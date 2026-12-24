@@ -21,8 +21,7 @@ Then open <http://localhost:3000>.
 | `.gitattributes` | Tells Git to keep LF line endings, and never to change `data/data.tsv` |
 | `.gitignore` | Lists what Git must not store: `node_modules/`, `.env`, log files |
 | `data/data.tsv` | The given TOP500 data (un-normalized), tab-separated, 9000 rows |
-
-## Database design (E-R model)
+| `db/init.sql` | Creates the database tables and loads the data (ETL); MySQL runs it automatically on first start |
 
 ## Database design (E-R model)
 
