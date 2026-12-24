@@ -22,6 +22,7 @@ Then open <http://localhost:3000>.
 | `.gitignore` | Lists what Git must not store: `node_modules/`, `.env`, log files |
 | `data/data.tsv` | The given TOP500 data (un-normalized), tab-separated, 9000 rows |
 | `db/init.sql` | Creates the database tables and loads the data (ETL); MySQL runs it automatically on first start |
+| `compose.yaml` | Starts MySQL with `docker compose up`; on the first start MySQL runs `db/init.sql` (tables + ETL) |
 
 ## Database design (E-R model)
 

@@ -1,0 +1,35 @@
+# Start everything with:  docker compose up
+# Then open http://localhost:3000
+
+# Project name, so the containers are called final-exam-db-1 and final-exam-app-1
+# no matter which folder the repository is cloned into
+name: final-exam
+
+services:
+  db:
+    image: mysql:8.4
+    # Allow LOAD DATA INFILE to read files from /data only
+    command: --secure-file-priv=/data
+    environment:
+      MYSQL_ROOT_PASSWORD: top500root
+      MYSQL_DATABASE: top500
+      MYSQL_USER: top500
+      MYSQL_PASSWORD: top500pass
+    volumes:
+      # Creates the tables and runs the ETL the first time the database starts
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      # The given data, in the folder LOAD DATA INFILE is allowed to read
+      # (not read-only: the MySQL image changes the owner of that folder at startup)
+      - ./data:/data
+      # Keeps the loaded database between restarts
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      # Healthy only when the real server (not the temporary init server) accepts TCP connections
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "top500", "-ptop500pass"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  dbdata:
