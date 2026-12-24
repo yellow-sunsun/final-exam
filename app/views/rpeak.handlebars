@@ -1,0 +1,26 @@
+<h1>Average Rpeak by continent and list</h1>
+<p class="lead">Average theoretical peak performance (Rpeak) of the supercomputers on each continent, in every list.</p>
+
+<!-- Any change in the form asks the server for a new result table and swaps it into #results -->
+<form class="filters" action="/rpeak" method="get"
+      hx-get="/rpeak/results" hx-target="#results" hx-trigger="change" hx-indicator="#loading">
+  <label>List
+    <select name="list">
+      <option value="0">All lists</option>
+      {{#each lists}}
+        <option value="{{list_id}}" {{#if (eq list_id ../listId)}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </label>
+  <label>Order by
+    <select name="order">
+      <option value="list" {{#if (eq order "list")}}selected{{/if}}>List (newest first), then average</option>
+      <option value="avg" {{#if (eq order "avg")}}selected{{/if}}>Average Rpeak (highest first)</option>
+    </select>
+  </label>
+  <span id="loading" class="htmx-indicator">Loading…</span>
+</form>
+
+<div id="results">
+  {{> rpeak-results}}
+</div>

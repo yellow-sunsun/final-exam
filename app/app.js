@@ -37,6 +37,8 @@ app.get('/', async (req, res, next) => {
 
 // Feature routes (each feature lives in its own file in routes/)
 
+app.use('/rpeak', require('./routes/rpeak'));
+
 // 404 for anything else
 app.use((req, res) => {
   res.status(404).render('error', { title: 'Not found', message: `No page at ${req.path}` });
@@ -49,3 +51,4 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => console.log(`TOP500 Explorer listening on http://localhost:${PORT}`));
+

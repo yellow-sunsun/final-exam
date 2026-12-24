@@ -1,0 +1,23 @@
+<p class="count">{{rows.length}} rows</p>
+<table>
+  <thead>
+    <tr>
+      <th>List</th>
+      <th>Continent</th>
+      <th class="num">Supercomputers</th>
+      <th class="num">Average Rpeak (TFlop/s)</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each rows}}
+      <tr>
+        <td class="nowrap">{{label}}</td>
+        <td>{{continent}}</td>
+        <td class="num">{{systems}}</td>
+        <td class="num">{{tflops avg_rpeak}}</td>
+        <td style="width:30%"><div class="bar"><i style="width:{{percent avg_rpeak ../max}}%"></i></div></td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
