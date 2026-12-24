@@ -65,12 +65,14 @@ async function loadSite(siteId) {
   return site ? { site, systems: await getSystems(siteId) } : { notFound: true };
 }
 
-// Full page; ?site=ID also shows that site's supercomputers (used after a reload)
+// Full page; ?site=ID also shows that site's supercomputers (used after a reload,
+// and when another page links here). Then the search box is filled with the site's name.
 router.get('/', async (req, res, next) => {
   try {
-    const q = req.query.q || '';
     const siteId = intParam(req.query.site, 0);
-    const [sites, detail] = await Promise.all([searchSites(q), siteId ? loadSite(siteId) : {}]);
+    const detail = siteId ? await loadSite(siteId) : {};
+    const q = req.query.q || (detail.site ? detail.site.name : '');
+    const sites = await searchSites(q);
     res.render('sites', { title: 'Sites', q, sites, ...detail });
   } catch (err) {
     next(err);
