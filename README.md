@@ -49,6 +49,10 @@ Then open <http://localhost:3000>.
 | `app/routes/ranks.js` | Feature 5: supercomputers of a list with a rank between min and max (out-of-range values are corrected to 1–500) |
 | `app/views/ranks.handlebars` | Feature 5 page: list, min and max rank, and the result table |
 | `app/views/partials/ranks-results.handlebars` | Feature 5 result table; for HTMX requests it also sends the corrected min/max boxes (out-of-band swap) |
+| `app/routes/systems.js` | Feature 6 (extra): search a supercomputer by name or ID and show its history in every list |
+| `app/views/systems.handlebars` | Feature 6 search page |
+| `app/views/partials/system-list.handlebars` | Feature 6 search results: matching supercomputers with their best rank |
+| `app/views/system.handlebars` | Feature 6 history page: rank, cores, Rmax and Rpeak of one supercomputer in every list, with a bar chart |
 
 ## Database design (E-R model)
 

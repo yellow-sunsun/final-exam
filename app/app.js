@@ -42,6 +42,7 @@ app.use('/continents', require('./routes/continents'));
 app.use('/sites', require('./routes/sites'));
 app.use('/countries', require('./routes/countries'));
 app.use('/ranks', require('./routes/ranks'));
+app.use('/systems', require('./routes/systems'));
 
 // 404 for anything else
 app.use((req, res) => {

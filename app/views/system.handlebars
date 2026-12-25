@@ -1,0 +1,42 @@
+<p><a href="/systems">← Search supercomputers</a></p>
+<h1>{{latest.computer}}</h1>
+<p class="lead">
+  System ID {{systemId}} · {{latest.manufacturer}} ·
+  <a href="/sites?site={{latest.site_id}}">{{latest.site}}</a> ({{latest.country}}) · {{latest.segment}}
+</p>
+
+<div class="stats">
+  <div class="stat"><b>{{best.rank_no}}</b><span>best rank ({{best.label}})</span></div>
+  <div class="stat"><b>{{latest.rank_no}}</b><span>latest rank ({{latest.label}})</span></div>
+  <div class="stat"><b>{{rows.length}}</b><span>lists</span></div>
+  <div class="stat"><b>{{tflops latest.rmax}}</b><span>latest Rmax (TFlop/s)</span></div>
+</div>
+
+<h2>Rank in every list</h2>
+<p class="count">A longer bar means a better (smaller) rank.</p>
+<table>
+  <thead>
+    <tr>
+      <th>List</th>
+      <th class="num">Rank</th>
+      <th style="width:30%"></th>
+      <th class="num">Cores</th>
+      <th class="num">Rmax (TFlop/s)</th>
+      <th class="num">Rpeak (TFlop/s)</th>
+      <th>Site</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each rows}}
+      <tr>
+        <td class="nowrap">{{label}}</td>
+        <td class="num">{{rank_no}}</td>
+        <td><div class="bar"><i style="width:{{percent score 500}}%"></i></div></td>
+        <td class="num">{{num total_cores}}</td>
+        <td class="num">{{tflops rmax}}</td>
+        <td class="num">{{tflops rpeak}}</td>
+        <td>{{site}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

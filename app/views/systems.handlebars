@@ -1,0 +1,15 @@
+<h1>Supercomputer history</h1>
+<p class="lead">Find a supercomputer by name or system ID, then follow how its rank and performance changed from list to list.</p>
+
+<form class="filters" action="/systems" method="get">
+  <label>Name or system ID
+    <input type="search" name="q" value="{{q}}" placeholder="e.g. Fugaku, Frontier, 179397"
+           hx-get="/systems/search" hx-trigger="input changed delay:300ms, search"
+           hx-target="#system-list" hx-indicator="#loading" autocomplete="off">
+  </label>
+  <span id="loading" class="htmx-indicator">Searching…</span>
+</form>
+
+<div id="system-list">
+  {{> system-list}}
+</div>

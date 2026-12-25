@@ -1,0 +1,14 @@
+{{#if systems.length}}
+  <ul class="pick">
+    {{#each systems}}
+      <li>
+        <a href="/systems/{{system_id}}">
+          {{computer}}
+          <span class="muted">· {{site}} · best rank {{best_rank}} · in {{appearances}} list(s)</span>
+        </a>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p class="muted">No supercomputer matches your search.</p>
+{{/if}}
