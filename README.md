@@ -390,4 +390,32 @@ DROP TABLE staging;
 
 ## Features
 
-_To be added._
+| # | Requirement | Page | How it works |
+|---|---|---|---|
+| 1 | Ordered average Rpeak per continent and per list | `/rpeak` | Optional list filter and a choice of ordering (by list, or by average); HTMX reloads only the table |
+| 2 | Select a list → number of supercomputers per continent, descending | `/continents` | Choosing a list fetches the new table with `hx-get` |
+| 3 | Select a site → all its supercomputers | `/sites` | Active search (`hx-trigger="input changed delay:300ms"`) lists matching sites; picking one loads its supercomputers and updates the URL (`hx-push-url`), so reloading the page works |
+| 4 | Select a country and a list → its sites ordered by number of supercomputers | `/countries` | Two drop-downs; each site links to its page from feature 3 |
+| 5 | Select a list → supercomputers with a rank between min and max | `/ranks` | Values below 1 become 1, above 500 become 500, and min/max are swapped if needed; the corrected values are written back into the boxes (`hx-swap-oob`) |
+| 6 | **Extra:** supercomputer history | `/systems` | Search a machine by name or system ID and see its rank, cores, Rmax and Rpeak in every list, with a bar chart of its rank |
+
+### Technologies
+
+- **Presentation**: HTML + CSS, Handlebars templates, [HTMX](https://htmx.org/) (served from the npm package, no CDN). `hx-boost` makes navigation between pages use AJAX.
+- **Application**: Node.js + Express 5 (`app/app.js`, one router per feature in `app/routes/`).
+- **Data**: MySQL 8.4 with the normalized schema above. Every query uses placeholders (prepared statements), so user input can never change the SQL.
+
+### Development
+
+The app does not restart automatically. After editing a `.js` file in `app/`, run:
+
+```bash
+docker compose restart app
+```
+
+To rebuild the database from scratch (for example after changing `db/init.sql`):
+
+```bash
+docker compose down -v
+docker compose up
+```
