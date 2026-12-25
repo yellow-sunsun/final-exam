@@ -46,6 +46,9 @@ Then open <http://localhost:3000>.
 | `app/routes/countries.js` | Feature 4: sites of a country ordered by number of supercomputers in a list |
 | `app/views/countries.handlebars` | Feature 4 page: country and list filters, and the result table |
 | `app/views/partials/countries-results.handlebars` | Feature 4 result table: sites with their number of supercomputers, linking to feature 3 |
+| `app/routes/ranks.js` | Feature 5: supercomputers of a list with a rank between min and max (out-of-range values are corrected to 1–500) |
+| `app/views/ranks.handlebars` | Feature 5 page: list, min and max rank, and the result table |
+| `app/views/partials/ranks-results.handlebars` | Feature 5 result table; for HTMX requests it also sends the corrected min/max boxes (out-of-band swap) |
 
 ## Database design (E-R model)
 

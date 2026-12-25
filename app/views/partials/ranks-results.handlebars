@@ -1,0 +1,34 @@
+{{#if oob}}
+  <input id="min-rank" type="number" name="min" value="{{min}}" required hx-swap-oob="true">
+  <input id="max-rank" type="number" name="max" value="{{max}}" required hx-swap-oob="true">
+{{/if}}
+{{#each notes}}<p class="muted">{{this}}</p>{{/each}}
+<p class="count">Ranks {{min}}–{{max}}: {{rows.length}} supercomputer(s).</p>
+<table>
+  <thead>
+    <tr>
+      <th class="num">Rank</th>
+      <th>Computer</th>
+      <th>Manufacturer</th>
+      <th>Site</th>
+      <th>Country</th>
+      <th class="num">Cores</th>
+      <th class="num">Rmax (TFlop/s)</th>
+      <th class="num">Rpeak (TFlop/s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each rows}}
+      <tr>
+        <td class="num">{{rank_no}}</td>
+        <td>{{computer}}</td>
+        <td>{{manufacturer}}</td>
+        <td><a href="/sites?site={{site_id}}">{{site}}</a></td>
+        <td>{{country}}</td>
+        <td class="num">{{num total_cores}}</td>
+        <td class="num">{{tflops rmax}}</td>
+        <td class="num">{{tflops rpeak}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

@@ -1,0 +1,26 @@
+<h1>Search by rank</h1>
+<p class="lead">Select a list and a rank range (1 is the fastest, 500 the slowest) to see those supercomputers.</p>
+
+<!-- Submitting, or changing a field, replaces only the result table -->
+<form class="filters" action="/ranks" method="get"
+      hx-get="/ranks/results" hx-target="#results" hx-trigger="submit, change" hx-indicator="#loading">
+  <label>List
+    <select name="list">
+      {{#each lists}}
+        <option value="{{list_id}}" {{#if (eq list_id ../listId)}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </label>
+  <label>Min. rank
+    <input id="min-rank" type="number" name="min" value="{{min}}" required>
+  </label>
+  <label>Max. rank
+    <input id="max-rank" type="number" name="max" value="{{max}}" required>
+  </label>
+  <button type="submit">Search</button>
+  <span id="loading" class="htmx-indicator">Loading…</span>
+</form>
+
+<div id="results">
+  {{> ranks-results}}
+</div>
